@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Bucket Moon • https://github.com/bboxy450/bboxy450-bucket-moon • Keep origin and credit reuse per https://github.com/bboxy450/bboxy450-bucket-moon/blob/main/ATTRIBUTION.md -->
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bucket Moon</title>
+<style>
+*{margin:0}body{background:#181936}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:pointer}
+</style>
+<canvas aria-label="Bucket Moon. Tip the moon, then send waves to each hatchling. Tap the curved arrow to rewind."></canvas>
+<script type="module">
+import {play} from '../../bboxy.js';
+await play(document.querySelector('canvas'),'moon.wasm');
+</script></html>

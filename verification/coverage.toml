@@ -11,3 +11,10 @@ name = "rules.wasm"
 source = "engine.rs:candidates,next"
 bounds = "Pure function over two four-bit masks and six fixed rule vectors."
 implementation = "check.mjs exhausts 256 inputs and traces all six policies. No claim about human preferences."
+
+[[component]]
+name = "world.wasm"
+source = "world.rs:frame,visited"
+model = "Voyage.tla"
+bounds = "Four islands. Atomic completed return, no fairness or arrival guarantee. Count-only control fails on a repeat."
+implementation = "voyage.mjs checks the real port and mask for every prefix of 256 routes. Render, browser and input timing are outside TLC. No Yarn parity claim for this standalone cartridge."

@@ -1,16 +1,65 @@
 <!doctype html>
 <!-- Velvet Glitch · bboxy450 · Keep origin and credit attached. https://github.com/bboxy450/bboxy450-velvet-glitch/blob/main/ATTRIBUTION.md -->
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Velvet Glitch • The playable specification</title>
-<meta name="description" content="Explore a playable map of human intuition and machine correctness. Remix a parade, infer a rule, and see what the checker missed.">
-<link rel="stylesheet" href="style.css">
-<body><header><a href="#" class="brand"><canvas id="logo" width="24" height="24"></canvas> Velvet Glitch</a>
-<nav><button id="indexOpen">Index <kbd>/</kbd></button><button id="tour">Tour →</button><a href="https://github.com/bboxy450/bboxy450-velvet-glitch" target="_blank" rel="noopener">Source ↗</a></nav></header>
-<main><canvas id="sky" aria-hidden="true"></canvas>
-<section id="map" aria-label="Knowledge graph">
-<svg viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true" id="lines"></svg>
-<div id="center"><h1>Velvet<br>Glitch</h1><p>Can human play make<br>software more trustworthy?</p>
-<a class="hot" href="#worlds">▶ Play Ghost Parade</a></div></section>
-<footer><span id="progress">0 / 10 explored</span><span class="legend"><i></i> Playable <i></i> Research</span><button id="downloads">Artifacts ↓</button></footer></main>
-<dialog id="panel" aria-label="Explore the research"><div class="bar"><a href="#">← Map</a><span id="where"></span><button id="close" aria-label="Close">×</button></div><div id="page"></div></dialog>
-<script src="art.js"></script><script src="branches.js"></script><script src="app.js"></script></body></html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Velvet Glitch</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation}
+body{margin:0;background:#08bacc;overflow:hidden}
+canvas,iframe,main{position:fixed;inset:0;width:100%;height:100%;border:0}
+button,a{position:absolute;cursor:pointer;background:transparent;border:0;border-radius:36%;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:4px solid white}
+main button{width:42%;height:43%;transform:translate(-50%,-50%)}
+a,#back{top:max(12px,env(safe-area-inset-top));left:14px;background:#09285887;width:44px;height:44px;padding:8px;border-radius:50%}
+svg{stroke:white;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+iframe{background:#123363}
+</style>
+<canvas aria-label="Turtle archipelago"></canvas>
+<main>
+<button aria-label="Crab Taxi"></button><button aria-label="Twin Tides"></button>
+<button aria-label="Bucket Moon"></button><button aria-label="Hotel Kevin"></button>
+<a href="atlas.html" aria-label="Research atlas"><svg viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 6v15"/></svg></a>
+<a hidden id="save" style="left:auto;right:14px" download="voyage.json" aria-label="Download my route as a regression test"><svg viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M4 15v5h16v-5"/></svg></a>
+</main>
+<iframe hidden title="Island game"></iframe>
+<button id="back" hidden aria-label="Return to sea"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg></button>
+<script type="module">
+import {play} from './bboxy.js'
+if(location.hash) location.replace('atlas.html'+location.hash)
+const sea=document.querySelector('main'),frame=document.querySelector('iframe'),back=document.querySelector('#back')
+const islands=['crab-taxi','twin-tides','bucket-moon','hotel-kevin']
+const buttons=[...sea.querySelectorAll('button')]
+const route=[],save=document.querySelector('#save')
+let active=-1, port
+const world=await play(document.querySelector('canvas'),'world.wasm',{ports:['trip'],onframe(){
+ const packet=port?.outbox.shift()
+ if(!packet)return
+ frame.src='islands/'+islands[packet[0]]+'/index.html'
+ frame.hidden=back.hidden=false
+ sea.hidden=true
+ frame.focus()
+}})
+port=world.port('trip')
+buttons.forEach((b,i)=>{
+ b.style.left=i%2?'75%':'25%'
+ b.style.top=i<2?'24%':'74%'
+ b.onclick=()=>{
+ if(active!==-1)return
+ active=i
+ port.inbox.push(Uint8Array.of(i))
+ }
+})
+back.onclick=()=>{
+ frame.hidden=back.hidden=true
+ frame.src='about:blank'
+ sea.hidden=false
+ port.inbox.push(Uint8Array.of(4))
+ route.push(islands[active])
+ if(save.href)URL.revokeObjectURL(save.href)
+ const test={route,expected:[...new Set(route)],prompt:'Build a delivery tracker. Each island is a recipient. Count each recipient once even after retries. Replay this route and compare recipients in first arrival order with expected.'}
+ save.href=URL.createObjectURL(new Blob([JSON.stringify(test,null,2)],{type:'application/json'}))
+ save.hidden=false
+ if(back.matches(":focus-visible"))buttons[active].focus({preventScroll:true})
+ active=-1
+}
+frame.onload=()=>{if(!frame.hidden)frame.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')back.click()})}
+</script></html>

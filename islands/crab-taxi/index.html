@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Crab Taxi • Keep origin and credit reuse https://github.com/bboxy450/bboxy450-crab-taxi/blob/main/ATTRIBUTION.md -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crab Taxi</title>
+<style>
+html,body,canvas{width:100%;height:100%;margin:0;display:block;overflow:hidden;background:#22305d;touch-action:none}
+canvas{cursor:pointer}
+</style>
+<canvas aria-label="Crab Taxi. Tap to throw, tap as the turtle descends to catch. Tap again to rewind. Space also works."></canvas>
+<script type="module">
+import {play} from '../../bboxy.js'
+await play(document.querySelector('canvas'), './taxi.wasm')
+</script>
+</html>
