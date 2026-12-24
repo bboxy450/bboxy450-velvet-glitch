@@ -1,0 +1,250 @@
+<!doctype html>
+<!-- Velvet Glitch · bboxy450 · Keep origin and credit attached. https://github.com/bboxy450/bboxy450-velvet-glitch/blob/main/ATTRIBUTION.md -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Flight · Velvet Glitch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui;color:#fff5d9;background:#141237}button,a,input,select{font:inherit;touch-action:manipulation}button,a{cursor:pointer;color:inherit;text-decoration:none}button{background:none;border:0}button:focus-visible,a:focus-visible{outline:3px solid #ffdf53}
+[hidden]{display:none!important}
+#sky{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 86%,#ffdfa6,transparent 52%),linear-gradient(#141443,#5445a6 32%,#e278ad 65%,#ffc097 76%,#725398 76%,#191d56)}
+#sky:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse,#fff9da 1px,transparent 2px) 0 0/113px 151px, radial-gradient(ellipse,#ffffff66 1px,transparent 2px) 40px 12px/87px 103px;mask-image:linear-gradient(black,transparent 67%)}
+#moon{position:absolute;left:50%;top:34%;width:min(54vw,47vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(#fffad0,#ffcc99);box-shadow:0 0 0 12px #ffddb02a,0 0 0 30px #ffddb019,0 0 75px #ffce76}
+#ridge{position:absolute;bottom:-1%;width:100%;height:55%}
+#bird{position:absolute;width:min(40vw,34vh);top:33%;left:50%;translate:-50% -50%;filter:drop-shadow(0 10px 0 #61257820);animation:bob 2.4s ease-in-out infinite;z-index:2;pointer-events:none}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+#nests{position:absolute;inset:56% 1% 8%;display:flex;align-items:start;justify-content:center;gap:2vw}
+.nest{width:min(29vw,34vh);padding:0;position:relative;filter:drop-shadow(0 8px 0 #36195344);transition:transform .2s}
+.nest:nth-child(2){margin-top:6vh}
+.nest:hover{transform:translateY(-8px)}
+.nest svg{display:block;width:100%}
+.badges{position:absolute;top:44%;left:0;right:0;font-size:min(5vw,5vh);text-shadow:0 2px 1px #201341;line-height:1}
+#trail{position:absolute;top:9%;left:20%;width:60%;text-align:center;display:flex;gap:6px;justify-content:center}
+#trail i{width:min(4vw,16px);aspect-ratio:1;transform:rotate(45deg);border:2px solid #fff4ce70;border-radius:3px}
+#trail .yes{background:#8affe1}#trail .no{background:#ff6372}
+#sky nav{position:absolute;top:12px;right:12px;display:flex;gap:8px}
+.round{display:grid;place-content:center;font-size:26px;border-radius:50%;width:46px;height:46px;background:#251e52aa}
+#retry{position:absolute;left:12px;bottom:12px;background:#aeffd3;color:#22234a}#launch{position:absolute;bottom:5%;left:50%;translate:-50%;width:70px;height:70px;font-size:36px;background:#fbffba;color:#292960;box-shadow:0 6px #ec9856;z-index:3}
+#hint{position:absolute;top:-22%;left:32%;width:36%;animation:bob 1s infinite;filter:drop-shadow(0 0 12px #fff)}
+#hint svg{width:100%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#app{max-width:960px;margin:auto;padding:22px}
+body.embedded #app{padding-top:74px}h1{font-size:clamp(32px,6vw,60px);letter-spacing:-.055em;margin:18px 0 6px}h2{font-size:18px}
+#app button,#app a,select,input{padding:10px 14px;border-radius:12px;border:1px solid #666499;background:#272650;color:#fffae7;max-width:100%;min-width:0}
+#app button[type=submit],#app a.primary{background:#aff7cc;color:#111536;font-weight:700}
+#app section,details{padding:16px;border:1px solid #45436c;border-radius:18px;margin:14px 0;background:#1c1b42}
+#app p,small{line-height:1.5;color:#d2cfef}#app output{display:block;margin-top:10px;color:#ffdb9a}
+#app nav,form,.pair{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#app input{flex:1 1 150px}
+#lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:10px}
+#lanes article{display:flex;align-items:center;justify-content:space-between;gap:6px;overflow-wrap:anywhere;border-top:1px solid #494670;padding:10px 0}
+#lanes section{border-top:5px solid var(--color)}
+summary{cursor:pointer}label{display:grid;gap:6px;margin:8px 0;flex:1}
+</style>
+<div id="sky" hidden>
+<div id="moon"></div>
+<svg id="ridge" viewBox="0 0 900 400" preserveAspectRatio="none">
+<path fill="#b36095" d="M0 40 80 130 125 110 260 208 430 170 500 205 700 128 720 143 900 12V400H0Z"/>
+<path fill="#643e83" d="M0 50 200 204 360 240 555 239 690 190 900 78V400H0Z"/>
+<path fill="#382769" d="M0 170Q450 460 900 160V400H0Z"/>
+<path fill="#1c1847" d="M0 220Q450 480 900 220V400H0Z"/>
+</svg>
+<div id="trail"></div><div id="bird"></div><div id="nests"></div>
+<nav><button class="round" id="again" aria-label="New flock">↻</button></nav>
+<button class="round" hidden id="retry" aria-label="Fly again with extra practice on missed birds">⟳</button>
+<button class="round" hidden id="launch" aria-label="Open the app built from your flight">▦</button>
+</div>
+<main id="app" hidden>
+<nav><button id="fly">← Play</button><a class="primary" id="download" download="night-flight.html">Save offline app</a><a id="evidence" download="flight.json">Test data</a><a id="fork">Share challenge</a></nav>
+<h1>Night Flight</h1>
+<p id="summary"></p>
+<section><form id="intake"><input id="job" required maxlength="140" placeholder="Request ID or title" aria-label="Unique request"><select id="kind" aria-label="Request type"></select><button type="submit">Assign</button></form><output id="status" aria-live="polite"></output></section>
+<div id="lanes"></div>
+<details><summary>Rename request types and teams</summary><form id="labels"></form></details>
+<details><summary>Replay &amp; evidence</summary><p id="stats"></p><p id="rules"></p><p>Each bird chose a team. The later flights tested those choices, including deliberate wrong turns. Same-name requests count once, even after completion. Case matters. A route tests these particular rules only.</p></details>
+<details><summary>Creator payout experiment</summary>
+<p>What would an independently verified fix earn? Change the hypothetical bounty and creator share. This example uses credits and makes no payment.</p>
+<label>Confirmed fixes<input id="fixes" type="number" min="0" step="1" value="0"></label>
+<label>Credits per fix<input id="fee" type="number" min="0" step="1" value="100"></label>
+<label>Creator share<input id="royalty" type="range" min="0" max="100" value="20"></label><output id="split"></output></details>
+<p>Local only. Save the offline app again to keep your current queue. The file includes request names. Test data includes labels and flight choices. The challenge link uses only the three routing choices. Copy the link to race a friend.</p>
+</main>
+<script id="seed" type="application/json">null</script>
+<script>
+const $=id=>document.getElementById(id)
+const bytes=Uint8Array.from(atob('@WASM@'),c=>c.charCodeAt(0))
+const core=new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports
+const colors=['#ff6461','#38e2cb','#ba8aff'], marks=['★','◆','●']
+const svg=(body)=>'<svg aria-hidden="true" viewBox="0 0 160 155">'+body+'</svg>'
+const planOf=choices=>choices.reduce((p,d,i)=>core.teach(p,i,d+1),0)
+const valid=a=>Array.isArray(a)&&a.length===3&&a.every(x=>Number.isInteger(x)&&x>=0&&x<3)
+const origin='https://bboxy450.github.io/bboxy450-velvet-glitch/flock.html'
+let state=JSON.parse($('seed').textContent)
+const preset=location.hash.slice(1)
+let prior=[], choices=[],trials=[],deck=[],busy=false,epoch=0
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+function bird(k){
+ return svg(`<path fill="#35204f" d="M49 76 Q-5 20 8 76Q21 106 52 107L41 144 80 130 119 144 109 104Q153 107 154 52Q126 52 110 76Z"/>
+ <path fill="${colors[k]}" d="M50 76Q4 33 13 73Q26 99 57 100L47 136 80 120 113 136 102 100Q135 102 149 60L104 83Z"/>
+ <path fill="${colors[k]}" stroke="#35204f" stroke-width="5" d="M36 87Q28 40 47 35L49 13 72 28H92L114 15 116 39Q139 84 110 116Q80 143 50 116Z"/>
+ <ellipse cx="80" cy="97" rx="32" ry="26" fill="#fff4d3"/>
+ ${[61,99].map(x=>`<circle cx="${x}" cy="61" r="18" fill="#fff7de"/><circle cx="${x}" cy="61" r="10" fill="#271742"/><circle cx="${x-3}" cy="57" r="3" fill="white"/>`).join('')}
+ <path d="M70 75 80 69 90 75 80 84Z" fill="#ffad1a"/>
+ <text x="80" y="113" font-size="30" text-anchor="middle" fill="#35204f">${marks[k]}</text>`)
+}
+function nest(i){
+ return svg(`<path d="M4 79Q-1 62 27 59L35 38 125 38 133 59Q160 63 156 79L132 102 112 103 99 131 69 147 54 116 27 106Z" fill="#312356"/>
+ <path d="M18 78L144 78 122 96 94 95 77 130 60 103 36 99Z" fill="#735097"/>
+ <ellipse cx="80" cy="68" rx="74" ry="23" fill="${colors[i]}"/>
+ <path d="M28 55V26H132V55L113 83H47Z" stroke="#312356" stroke-width="5" fill="#492955"/>
+ <path d="M24 31 80 5 136 31Z" stroke="#312356" stroke-width="5" fill="${colors[i]}"/>
+ ${[0,1,2].map(j=>`<path fill="#ffdb8a" d="M${41+j*31} 55v-9a8 8 0 0 1 16 0v9Z"/>`).join('')}
+ <path d="M57 98H95L75 117Z" fill="${colors[i]}"/>`)
+}
+function start(){
+ prior=[];epoch++;busy=false;choices=[];trials=[];state=null
+ $('app').hidden=true;$('sky').hidden=false;$('launch').hidden=true
+ deck=Array.from({length:6},(_,j)=>({k:j%3,bad:j>=3}))
+ for(let j=5;j>0;j--){let a=Math.floor(Math.random()*(j+1));[deck[a],deck[j]]=[deck[j],deck[a]]}
+ draw()
+}
+function draw(){
+ const t=deck[trials.length], k=choices.length<3?choices.length:t?.k
+ $('retry').hidden=!!t
+ $('trail').innerHTML=Array.from({length:9},(_,i)=>'<i class="'+(i<choices.length?'yes':i>=3&&i-3<trials.length?(trials[i-3].correct?'yes':'no'):'')+'"></i>').join('')
+ $('bird').innerHTML=t?bird(k):svg('<path fill="#ffb718" stroke="#48285d" stroke-width="6" d="M80 4 100 52 154 58 113 94 123 148 80 120 37 148 47 94 6 58 60 52Z"/><path fill="none" stroke="white" stroke-width="9" d="M50 80 73 101 111 59"/>')
+ $('nests').replaceChildren()
+ for(let i=0;i<3;i++){
+ const b=document.createElement('button')
+ b.className='nest';b.ariaLabel='Roost '+(i+1);b.disabled=!t
+ b.innerHTML=nest(i)+'<div class="badges">'+choices.map((n,j)=>n===i?marks[j]:'').join('')+'</div>'
+ if(t&&choices.length===3){
+ const dest=core.dispatch(planOf(choices),k,0)-1
+ t.guess=(dest+(t.bad?1:0))%3
+ if(t.guess===i)b.innerHTML+='<div id="hint">'+bird(k)+'</div>'
+ }
+ b.onclick=()=>land(i,b)
+ $('nests').append(b)
+ }
+ if(!t&&trials.some(t=>!t.correct))$('bird').innerHTML=bird(trials.find(t=>!t.correct).kind)
+ if(!t){$('launch').hidden=false;state={choices,trials,prior:[...prior],jobs:[],types:['Orders','Returns','Repairs'],teams:['Coral','Lagoon','Iris']}}
+}
+async function land(i,b){
+ if(busy||trials.length===6)return
+ busy=true
+ const run=epoch,el=$('bird'),a=el.getBoundingClientRect(),z=b.getBoundingClientRect()
+ const dx=z.left+z.width/2-a.left-a.width/2,dy=z.top+z.height*.32-a.top-a.height/2
+ let right=true
+ if(choices.length<3)choices.push(i)
+ else{
+ const {k,guess}=deck[trials.length]
+ right=choices[k]===i
+ trials.push({kind:k,suggested:guess,selected:i,correct:right})
+ }
+ if(motion){
+ const anim=el.animate([{transform:'none'},{transform:'translate('+dx*.6+'px,'+(dy*.25-32)+'px) rotate('+dx/8+'deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale(.4)'}],{duration:440,easing:'ease-in',fill:'forwards'})
+ await anim.finished;anim.cancel()
+ }
+ if(run!==epoch)return
+ b.animate([{filter:'drop-shadow(0 0 30px '+(right?'#84ffab':'#ff2735')+')',transform:'scale(1.12)'},{transform:'none'}],220)
+ await new Promise(r=>setTimeout(r,185))
+ if(run!==epoch)return
+ draw();busy=false
+}
+function link(id,body,type){
+ const a=$(id)
+ if(a.href.startsWith('blob:'))URL.revokeObjectURL(a.href)
+ a.href=URL.createObjectURL(new Blob([body],{type}))
+}
+function refresh(){
+ const {choices,teams,types,trials,jobs}=state,plan=planOf(choices)
+ const expected=choices.map((d,k)=>types[k]+' → '+teams[d])
+ const checks=choices.map((d,k)=>core.dispatch(plan,k,0)===d+1&&core.dispatch(plan,k,1)===4)
+ if(!checks.every(Boolean))throw Error('Policy mismatch')
+ $('summary').textContent=expected.join('   ·   ')
+ $('stats').textContent=trials.length+' flights · '+trials.filter(t=>t.correct).length+' matched your original choice · '+trials.filter(t=>t.suggested!==choices[t.kind]&&t.correct).length+' wrong turns corrected.'
+ const prompt='Assign requests using these rules. '+expected.join('. ')+'. Ignore repeated IDs even after completion. Keep completed records.'
+ $('rules').textContent=prompt
+ $('fork').href=origin+'#'+choices.join('')
+ $('kind').replaceChildren(...types.map((s,i)=>new Option(s,i)))
+ $('lanes').replaceChildren()
+ teams.forEach((team,i)=>{
+ const col=document.createElement('section'),h=document.createElement('h2')
+ col.style.setProperty('--color',colors[i])
+ const list=jobs.filter(j=>core.dispatch(plan,j.kind,0)===i+1)
+ h.textContent=team+' · '+list.filter(j=>!j.done).length
+ col.append(h)
+ for(const j of list){
+ const row=document.createElement('article'),txt=document.createElement('span'),b=document.createElement('button')
+ txt.textContent=j.id+' · '+types[j.kind]
+ if(j.done)txt.style.textDecoration='line-through'
+ b.textContent=j.done?'Reopen':'Done'
+ b.onclick=()=>{j.done=!j.done;refresh()}
+ row.append(txt,b);col.append(row)
+ }
+ $('lanes').append(col)
+ })
+ link('evidence',JSON.stringify({choices,trials,previousRounds:state.prior,checks,prompt},null,2),'application/json')
+ // Carry code and data, never the live DOM or a remote dependency.
+ const html=template.replace('<script id="seed" type="application/json">null<\/script>',()=>'<script id="seed" type="application/json">'+JSON.stringify(state).replaceAll('<','\\u003c')+'<\/script>')
+ link('download',html,'text/html')
+}
+function openBoard(){
+ $('sky').hidden=true;$('app').hidden=false
+ $('labels').replaceChildren()
+ for(const group of ['types','teams'])state[group].forEach((value,i)=>{
+ const label=document.createElement('label'),field=document.createElement('input')
+ label.textContent=(group==='types'?marks[i]+' Type ':'Team ')+(i+1)
+ field.value=value;field.maxLength=32;field.required=true;field.name=group+i
+ label.append(field);$('labels').append(label)
+ })
+ const b=document.createElement('button');b.type='submit';b.textContent='Apply';$('labels').append(b)
+ $('status').textContent='';refresh()
+}
+$('labels').onsubmit=e=>{
+ e.preventDefault()
+ const names={}
+ for(const group of ['types','teams']){
+ names[group]=[0,1,2].map(i=>e.target.elements[group+i].value.trim())
+ if(names[group].includes('')||new Set(names[group]).size<3){$('status').textContent='Use three distinct names per group.';return}
+ }
+ Object.assign(state,names);refresh();$('status').textContent='Names updated.'
+}
+$('intake').onsubmit=e=>{
+ e.preventDefault()
+ const id=$('job').value.trim(),kind=Number($('kind').value)
+ if(!id)return
+ const dest=core.dispatch(planOf(state.choices),kind,Number(state.jobs.some(j=>j.id===id)))
+ if(dest===4){$('status').textContent='Already recorded · '+id;return}
+ if(!dest)return
+ state.jobs.push({id,kind,done:false})
+ $('status').textContent=id+' → '+state.teams[dest-1]
+ $('job').value='';refresh();$('kind').value=kind
+}
+function split(){
+ const total=Math.max(0,Math.floor(Number($('fixes').value)))*Math.max(0,Math.floor(Number($('fee').value)))
+ const creator=Math.floor(total*Number($('royalty').value)/100)
+ $('split').textContent=$('royalty').value+'% · '+creator+' creator credits · '+(total-creator)+' player credits'
+}
+for(const key of ['fixes','fee','royalty'])$(key).oninput=split
+split()
+function practice(){
+ const misses=trials.filter(t=>!t.correct).map(t=>t.kind)
+ prior.push(trials)
+ const pool=misses.length?misses:[0,1,2]
+ deck=Array.from({length:6},(_,j)=>({k:j<3?j:pool[(j-3)%pool.length],bad:Math.random()<.5}))
+ for(let j=5;j>0;j--){let a=Math.floor(Math.random()*(j+1));[deck[a],deck[j]]=[deck[j],deck[a]]}
+ trials=[];$('launch').hidden=true;draw()
+}
+$('retry').onclick=practice
+$('again').onclick=start
+$('launch').onclick=openBoard
+$('fly').onclick=()=>{if(state.jobs.length&&!confirm('Start a fresh game? Save your offline app first to keep this queue.'))return;start()}
+const clean=document.documentElement.cloneNode(true)
+clean.querySelector('#seed').textContent='null'
+const template='<!doctype html>'+clean.outerHTML
+document.body.classList.toggle('embedded',window.parent!==window)
+window.leaveFlight=()=>!state?.jobs?.length||confirm('Leave this queue? Save the offline app first to keep changes.')
+if(state&&valid(state.choices))openBoard()
+else if(/^[012]{3}$/.test(preset)){
+ start();choices=Array.from(preset,Number);draw()
+}else start()
+</script></html>

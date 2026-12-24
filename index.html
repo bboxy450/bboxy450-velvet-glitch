@@ -12,6 +12,10 @@ main button{width:42%;height:43%;transform:translate(-50%,-50%)}
 a,#back{top:max(12px,env(safe-area-inset-top));left:14px;background:#09285887;width:44px;height:44px;padding:8px;border-radius:50%}
 svg{stroke:white;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 iframe{background:#123363}
+#flight{top:50%;left:50%;translate:-50% -50%;width:clamp(66px,13vmin,122px);height:auto;aspect-ratio:1;background:none;outline:3px dashed #fff9cb;animation:ring 2s ease-in-out infinite}
+#flight:after{content:'★';position:absolute;top:-16px;right:-6px;font-size:29px;color:#ffde44;text-shadow:0 2px #54255a}
+@keyframes ring{50%{box-shadow:0 0 0 10px #fffffb50,0 0 25px white}}
+@media(prefers-reduced-motion:reduce){#flight{animation:none}}
 </style>
 <canvas aria-label="Turtle archipelago"></canvas>
 <main>
@@ -19,6 +23,7 @@ iframe{background:#123363}
 <button aria-label="Bucket Moon"></button><button aria-label="Hotel Kevin"></button>
 <a href="atlas.html" aria-label="Research atlas"><svg viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 6v15"/></svg></a>
 <a hidden id="save" style="left:auto;right:14px" download="voyage.json" aria-label="Download my route as a regression test"><svg viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M4 15v5h16v-5"/></svg></a>
+<a id="flight" href="flock.html" aria-label="Night Flight · train a flock and build an app"></a>
 </main>
 <iframe hidden title="Island game"></iframe>
 <button id="back" hidden aria-label="Return to sea"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg></button>
@@ -48,10 +53,21 @@ buttons.forEach((b,i)=>{
  port.inbox.push(Uint8Array.of(i))
  }
 })
+document.querySelector('#flight').onclick=e=>{
+ e.preventDefault()
+ if(active!==-1)return
+ active=4
+ frame.src='flock.html'
+ frame.hidden=back.hidden=false
+ sea.hidden=true
+ frame.focus()
+}
 back.onclick=()=>{
+ if(active===4 && frame.contentWindow.leaveFlight?.()===false)return
  frame.hidden=back.hidden=true
  frame.src='about:blank'
  sea.hidden=false
+ if(active===4){active=-1;return}
  port.inbox.push(Uint8Array.of(4))
  route.push(islands[active])
  if(save.href)URL.revokeObjectURL(save.href)

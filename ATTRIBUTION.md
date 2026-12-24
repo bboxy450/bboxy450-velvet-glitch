@@ -15,3 +15,5 @@ The two original Rust demonstrations use the key and text interface adapted from
 * [bboxy450-hotel-kevin](https://github.com/bboxy450/bboxy450-hotel-kevin/tree/9d94c8434bb124363a0c99c939ba759367549c7d) — Copied from this release, kevin.wasm and notices. Adapted from its index.html to share the identical host.
 
 Copied from [Lanternkit](https://github.com/bboxy450/lanternkit/tree/4f11b3ac7dee4b5ad98052fc8284fa939fde33fb) docs/bboxy.js. The archipelago is inspired by the four games above.
+
+Night Flight is original. Cargo.toml, examples/flock_model.rs and verification/yarn.py are adapted from [Twin Tides](https://github.com/bboxy450/bboxy450-twin-tides/tree/8f601ee006f151d3bc3fa261f927472f8811a238) with its upstream notices retained. flock.html includes flock.in and flock.wasm from flock.rs.

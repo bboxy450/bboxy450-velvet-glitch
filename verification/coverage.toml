@@ -18,3 +18,11 @@ source = "world.rs:frame,visited"
 model = "Voyage.tla"
 bounds = "Four islands. Atomic completed return, no fairness or arrival guarantee. Count-only control fails on a repeat."
 implementation = "voyage.mjs checks the real port and mask for every prefix of 256 routes. Render, browser and input timing are outside TLC. No Yarn parity claim for this standalone cartridge."
+
+[crate.bboxy450-velvet-glitch]
+model = "examples/flock_model.rs"
+source = ["flock.rs","flock.in","pack.py"]
+controls = ["Duplicate"]
+bounds = "One request identity, open or completed. Submit, complete and reopen are atomic. No fairness, transport or progress claim."
+implementation_only = "All routing plans, labels, snapshots, rendering and browser events are outside the one-job lifecycle."
+witness = ["flock-test.mjs"]
