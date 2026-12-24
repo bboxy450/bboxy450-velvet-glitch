@@ -1,0 +1,120 @@
+{
+  "worlds": {
+    "title": "Ghost Parade",
+    "description": "Remix a delivery",
+    "links": [
+      "games",
+      "experiment",
+      "spec"
+    ]
+  },
+  "experiment": {
+    "title": "Old ticket",
+    "description": "Can you tell what changed?",
+    "links": [
+      "worlds",
+      "trial",
+      "language"
+    ]
+  },
+  "language": {
+    "title": "Pin & Pull",
+    "description": "Teach a rule",
+    "links": [
+      "atlas",
+      "experiment",
+      "spec"
+    ]
+  },
+  "atlas": {
+    "title": "12 futures",
+    "description": "Visit possible worlds",
+    "links": [
+      "language",
+      "market",
+      "worlds"
+    ],
+    "branches": [
+      "#atlas/1",
+      "#atlas/2",
+      "#atlas/3",
+      "#atlas/4",
+      "#atlas/5",
+      "#atlas/6",
+      "#atlas/7",
+      "#atlas/8",
+      "#atlas/9",
+      "#atlas/10",
+      "#atlas/11",
+      "#atlas/12"
+    ]
+  },
+  "market": {
+    "title": "The market",
+    "description": "Price the evidence",
+    "links": [
+      "atlas",
+      "trial",
+      "games"
+    ]
+  },
+  "trial": {
+    "title": "The trial",
+    "description": "Beat a plain question",
+    "links": [
+      "experiment",
+      "debate",
+      "market"
+    ]
+  },
+  "debate": {
+    "title": "12 voices",
+    "description": "Read the objections",
+    "links": [
+      "history",
+      "trial",
+      "atlas"
+    ],
+    "branches": [
+      "#debate/1",
+      "#debate/2",
+      "#debate/3",
+      "#debate/4",
+      "#debate/5",
+      "#debate/6",
+      "#debate/7",
+      "#debate/8",
+      "#debate/9",
+      "#debate/10",
+      "#debate/11",
+      "#debate/12"
+    ]
+  },
+  "history": {
+    "title": "Origins",
+    "description": "From books to proofs",
+    "links": [
+      "debate",
+      "games",
+      "spec"
+    ]
+  },
+  "games": {
+    "title": "Toy box",
+    "description": "Explore nine mechanics",
+    "links": [
+      "worlds",
+      "market",
+      "history"
+    ]
+  },
+  "spec": {
+    "title": "The promise",
+    "description": "What can play prove?",
+    "links": [
+      "history",
+      "language",
+      "worlds"
+    ]
+  }
+}

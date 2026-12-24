@@ -1,0 +1,13 @@
+[[component]]
+name = "ghost.wasm"
+source = "engine.rs:replay"
+model = "Parade.tla"
+bounds = "4 slots, 5 prefixes, one rebuild. No fairness. Guard false is the negative control."
+reference = "Singularity Yarn StreamToView and BrokenStreamToView. This toy omits transport, gaps, retries and drop. No refinement claim."
+implementation = "check.mjs directly checks all prefixes against an independent ledger."
+
+[[component]]
+name = "rules.wasm"
+source = "engine.rs:candidates,next"
+bounds = "Pure function over two four-bit masks and six fixed rule vectors."
+implementation = "check.mjs exhausts 256 inputs and traces all six policies. No claim about human preferences."
